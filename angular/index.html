@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html ng-app="MainApp">
+<head>
+    <title>Mantenimiento de Libros</title>
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+
+    <script src="https://code.angularjs.org/1.2.16/angular.min.js"></script>
+    <script src="nucleo.js"></script>
+</head>
+
+<body ng-controller="controladorPrincipal">
+
+<div class="container">
+
+    <div class="jumbotron text-center">
+        <h1>Stock de Libros</h1>
+        <h3>Nro de registros: {{ libros.length }}</h3>
+    </div>
+
+    <div class="row">
+
+        <div class="col-sm-8">
+
+            <table class="table table-striped table-bordered">
+                <tr class="info">
+                    <td>Título</td>
+                    <td>Autor</td>
+                    <td>Editorial</td>
+                    <td>Categoría</td>
+                    <td>Año</td>
+                    <td>ISBN</td>
+                    <td>Stock</td>
+                    <td>Estado</td>
+                </tr>
+
+                <tr ng-repeat="libro in libros" ng-click="selectLibro(libro)">
+                    <td>{{ libro.titulo }}</td>
+                    <td>{{ libro.autor }}</td>
+                    <td>{{ libro.editorial }}</td>
+                    <td>{{ libro.categoria }}</td>
+                    <td>{{ libro.anio }}</td>
+                    <td>{{ libro.isbn }}</td>
+                    <td>{{ libro.stock }}</td>
+                    <td>{{ libro.estado }}</td>
+                </tr>
+            </table>
+
+        </div>
+
+        <div class="col-sm-4">
+
+            <form name="myForm">
+
+                <input type="text" class="form-control text-center" placeholder="Título" ng-model="newLibro.titulo" required>
+                <br>
+
+                <input type="text" class="form-control text-center" placeholder="Autor" ng-model="newLibro.autor" required>
+                <br>
+
+                <input type="text" class="form-control text-center" placeholder="Editorial" ng-model="newLibro.editorial" required>
+                <br>
+
+                <input type="text" class="form-control text-center" placeholder="Categoría" ng-model="newLibro.categoria" required>
+                <br>
+
+                <input type="number" class="form-control text-center" placeholder="Año" ng-model="newLibro.anio" required>
+                <br>
+
+                <input type="text" class="form-control text-center" placeholder="ISBN" ng-model="newLibro.isbn" required>
+                <br>
+
+                <input type="number" class="form-control text-center" placeholder="Stock" ng-model="newLibro.stock" required>
+                <br>
+
+                <input type="text" class="form-control text-center" placeholder="Estado" ng-model="newLibro.estado" required>
+                <br>
+
+                <button type="submit" class="btn btn-success btn-lg"
+                        ng-click="registrarLibro()"
+                        ng-disabled="myForm.$invalid || selected">
+                    Agregar
+                </button>
+
+                <button type="submit" class="btn btn-warning btn-lg"
+                        ng-click="modificarLibro()"
+                        ng-disabled="!selected">
+                    Modificar
+                </button>
+
+                <button type="button" class="btn btn-danger btn-lg"
+                        ng-click="eliminarLibro()"
+                        ng-disabled="!selected">
+                    Eliminar
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
